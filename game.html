@@ -1,0 +1,482 @@
+<title>shaadi survival: dodge the relatives, survive the night</title>
+<meta name="description" content="you're at a family wedding. relatives come at you with the usual questions. read who's asking, pick the right dodge in 3 seconds, survive the night.">
+<meta property="og:title" content="shaadi survival: can you dodge 12 relatives?">
+<meta property="og:description" content="read who's asking, pick the right dodge in 3 seconds, survive the night. free, no signup, 60 seconds.">
+<meta property="og:image" content="__SITE__og.png">
+<meta property="og:url" content="__SITE__">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="shaadi survival: can you dodge 12 relatives?">
+<meta name="twitter:description" content="read who's asking, pick the right dodge in 3 seconds, survive the night. free, no signup, 60 seconds.">
+<meta name="twitter:image" content="__SITE__og.png">
+<meta name="theme-color" content="#2a0a10">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg: #2a0a10; --card: #45101d; --card2: #5a1626; --line: #7a2a38;
+  --text: #fff3dc; --muted: #f0cfae; --gold: #f6a609; --gold2: #ffcf5a; --ink: #2a0a10;
+  --good: #8ee59b; --bad: #ff9aa8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { overflow-x: hidden; }
+html { background: var(--bg); }
+body { background: radial-gradient(ellipse at top, #4a1020 0%, var(--bg) 60%) fixed; color: var(--text); font: 16px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow-wrap: anywhere; min-height: 100vh; min-height: 100dvh; }
+main { max-width: 520px; margin: 0 auto; padding: .5rem 1rem 1rem; }
+a { color: var(--gold2); }
+.lights { display: flex; justify-content: space-between; padding: .4rem .2rem 0; max-width: 520px; margin: 0 auto; }
+.lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px 2px currentColor; color: var(--gold); animation: tw 1.6s ease-in-out infinite alternate; }
+.lights i:nth-child(3n+1) { background: #ff6b81; color: #ff6b81; animation-delay: .4s; }
+.lights i:nth-child(3n+2) { background: #fff3a6; color: #fff3a6; animation-delay: .8s; }
+@keyframes tw { from { opacity: .35; } to { opacity: 1; } }
+h1 { font-size: clamp(1.8rem, 9vw, 2.6rem); line-height: 1.1; color: var(--gold); text-align: center; margin: .8rem 0 .4rem; letter-spacing: .5px; }
+.hook { text-align: center; color: var(--muted); }
+.challenge { margin: .8rem 0 0; padding: .7rem .9rem; border: 2px dashed var(--gold); border-radius: 12px; text-align: center; font-weight: 700; }
+button, .btn { font: inherit; font-weight: 700; min-height: 44px; padding: .55rem 1rem; border-radius: 12px; border: 2px solid var(--line); background: var(--card2); color: var(--text); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+button:hover, .btn:hover { border-color: var(--gold); }
+button:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+.primary { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.big { display: flex; width: 100%; font-size: 1.3rem; min-height: 56px; margin-top: 1rem; }
+.best { text-align: center; color: var(--muted); margin-top: .5rem; min-height: 1.4em; }
+details { margin-top: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+summary { min-height: 44px; display: flex; align-items: center; padding: 0 1rem; cursor: pointer; font-weight: 700; }
+.sheet { list-style: none; padding: 0 1rem .8rem; display: grid; gap: .35rem; }
+.sheet li { display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; align-items: center; }
+.sheet .e { font-size: 1.4rem; }
+.sheet small { color: var(--muted); display: block; }
+footer { text-align: center; color: var(--muted); font-size: .85rem; margin: 1.4rem 0 .5rem; }
+footer p + p { margin-top: .3rem; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.slow { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; margin-top: .4rem; color: var(--muted); cursor: pointer; }
+.slow input { width: 22px; height: 22px; accent-color: var(--gold); }
+.result .tier:focus { outline: none; }
+
+.hud { display: flex; justify-content: space-between; font-weight: 700; color: var(--muted); margin-top: .4rem; }
+.timer { height: 10px; border-radius: 5px; background: var(--card); overflow: hidden; margin: .4rem 0 .6rem; border: 1px solid var(--line); }
+.timer i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ff6b81, var(--gold)); transform-origin: left; }
+.rel { display: flex; gap: .8rem; align-items: center; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: .6rem .8rem; }
+.rel.enter { animation: pop .25s ease-out; }
+@keyframes pop { from { transform: translateY(10px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.avatar { position: relative; flex: none; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #ffdf91, var(--gold) 70%); display: grid; place-items: center; font-size: 44px; line-height: 1; }
+.avatar .tell { position: absolute; right: -10px; bottom: -6px; font-size: 34px; background: var(--card2); border: 2px solid var(--gold); border-radius: 50%; width: 46px; height: 46px; display: grid; place-items: center; }
+.who b { display: block; font-size: 1.15rem; color: var(--gold2); }
+.who small { color: var(--muted); }
+.bubble { position: relative; margin: .8rem 0 .6rem; background: var(--text); color: var(--ink); border-radius: 14px; padding: .7rem .9rem; font-weight: 700; font-size: 1.08rem; min-height: 3.2em; }
+.bubble::before { content: ''; position: absolute; top: -9px; left: 30px; border: 9px solid transparent; border-top: 0; border-bottom-color: var(--text); }
+.dodges { display: grid; gap: .5rem; }
+.dodges button { justify-content: flex-start; text-align: left; min-height: 52px; background: var(--card2); font-weight: 600; gap: .6rem; }
+.dodges kbd { flex: none; font: inherit; font-weight: 800; color: var(--ink); background: var(--gold); border-radius: 6px; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; }
+.dodges button.right { border-color: var(--good); background: #1f4a2a; }
+.dodges button.wrong { border-color: var(--bad); background: #5a1a22; }
+.dodges button:disabled { cursor: default; }
+.fb { min-height: 4.2em; margin-top: .6rem; text-align: center; }
+.fb .ok { color: var(--good); font-weight: 700; }
+.fb .no { color: var(--bad); font-weight: 700; }
+.fb small { display: block; color: var(--muted); margin-top: .2rem; }
+
+.result { text-align: center; margin-top: .6rem; }
+.result .tier { font-size: clamp(1.6rem, 8vw, 2.3rem); color: var(--gold); line-height: 1.15; }
+.result .sub { color: var(--muted); margin-top: .2rem; }
+.result .score { font-size: clamp(3.5rem, 20vw, 5.5rem); font-weight: 800; line-height: 1; margin: .5rem 0 .2rem; font-variant-numeric: tabular-nums; }
+.result .gotme { font-weight: 700; font-size: 1.1rem; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1rem; }
+.actions .wide { grid-column: 1 / -1; }
+.msg { text-align: center; min-height: 1.4em; margin-top: .4rem; color: var(--good); }
+.buffet { margin-top: 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1rem; }
+.buffet h2 { font-size: 1.1rem; color: var(--gold2); margin-bottom: .4rem; }
+.buffet ul { list-style: none; padding: 0; display: grid; gap: .45rem; margin: .6rem 0; }
+.buffet li { display: grid; grid-template-columns: 1.8rem 1fr; gap: .4rem; }
+.buffet p { color: var(--muted); }
+.count { margin-top: .3rem; }
+
+@media (max-height: 600px) {
+  .avatar { width: 56px; height: 56px; font-size: 32px; }
+  .avatar .tell { width: 36px; height: 36px; font-size: 24px; right: -8px; bottom: -4px; }
+  .bubble { margin: .5rem 0 .4rem; padding: .5rem .8rem; min-height: 0; font-size: 1rem; }
+  .dodges { gap: .4rem; }
+  .dodges button { min-height: 48px; padding: .35rem .8rem; }
+  .fb { margin-top: .3rem; font-size: .92rem; }
+  .timer { margin: .3rem 0 .4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+#og { display: none; }
+html.og body > *:not(#og) { display: none !important; }
+html.og body { background: var(--bg); }
+html.og #og { display: flex; flex-direction: column; justify-content: center; width: 1200px; height: 630px; padding: 60px 90px; background: radial-gradient(ellipse at top, #5a1626 0%, var(--bg) 70%); border: 4px solid var(--gold); position: relative; }
+#og .lights { position: absolute; top: 18px; left: 40px; right: 40px; max-width: none; }
+#og .lights i { width: 16px; height: 16px; animation: none; }
+#og .h { font-size: 116px; font-weight: 800; color: var(--gold); line-height: 1.05; }
+#og .s { font-size: 40px; color: var(--text); margin-top: 18px; max-width: 980px; }
+#og .e { font-size: 64px; margin-top: 34px; letter-spacing: 14px; }
+</style>
+<body>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+<section id="title">
+  <h1>shaadi survival</h1>
+  <p class="hook" id="hook"></p>
+  <p class="challenge" id="challenge" hidden></p>
+  <button id="start" class="primary big">start</button>
+  <label class="slow"><input type="checkbox" id="slow"> more time (8 seconds each)</label>
+  <p class="best" id="best"></p>
+  <details>
+    <summary>who wants what (cheat sheet)</summary>
+    <ul class="sheet" id="sheet"></ul>
+  </details>
+  <p class="hook" style="margin-top:.8rem;font-size:.9rem">tap a dodge or press 1, 2, 3. 12 relatives, 3 seconds each.</p>
+</section>
+
+<section id="play" hidden>
+  <div class="hud"><span id="prog"></span><span id="sc"></span></div>
+  <div class="timer" aria-hidden="true"><i id="bar"></i></div>
+  <div class="rel" id="rel">
+    <div class="avatar" id="avatar" role="img"><span id="face"></span><span class="tell" id="tell"></span></div>
+    <div class="who"><b id="relName"></b><small id="relProp"></small></div>
+  </div>
+  <p class="bubble" id="q"></p>
+  <div class="dodges" id="dodges" role="group" aria-label="pick a dodge">
+    <button data-k="0"><kbd>1</kbd><span></span></button>
+    <button data-k="1"><kbd>2</kbd><span></span></button>
+    <button data-k="2"><kbd>3</kbd><span></span></button>
+  </div>
+  <div class="fb" id="fb"></div>
+</section>
+
+<p class="sr-only" id="say" aria-live="polite"></p>
+<section id="end" hidden>
+  <div class="result">
+    <h2 class="tier" id="tier" tabindex="-1"></h2>
+    <p class="sub" id="tierSub"></p>
+    <p class="score" id="score"></p>
+    <p class="gotme" id="gotme"></p>
+    <p class="best" id="best2"></p>
+  </div>
+  <div class="actions">
+    <button id="shareCard" class="primary wide">share my card</button>
+    <button id="copy" class="wide">send this run to a cousin</button>
+    <a id="xpost" class="btn wide" target="_blank" rel="noopener">post on X</a>
+    <button id="again">same run again</button>
+    <button id="newRun">new run</button>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="buffet">
+    <h2>everyone feeds you</h2>
+    <p id="bIntro"></p>
+    <ul id="bLines"></ul>
+    <p id="bOutro"></p>
+  </div>
+</section>
+
+<footer>
+  <p>made by <a href="https://x.com/debojyoti_0_o" target="_blank" rel="noopener">@debojyoti_0_o</a> · <a href="https://github.com/jyoti369/shaadi-survival" target="_blank" rel="noopener">source</a></p>
+  <p class="count" id="count" hidden></p>
+</footer>
+</main>
+
+<div id="og" aria-hidden="true">
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="h">shaadi survival</div>
+  <div class="s">relatives come at you with the usual questions. read who's asking, pick the right dodge in 3 seconds.</div>
+  <div class="e" id="ogE"></div>
+</div>
+
+<script id="logic">
+// pure logic, no DOM: test.mjs loads this with node:vm
+const C = {
+  "hook": "you're at a family wedding. relatives come at you with the usual questions. read who's asking, pick the right dodge in 3 seconds, survive the night.",
+  "challenge": "your cousin got caught by {who} at {s}/12. same run, beat it.",
+  "challengeAll": "your cousin dodged all 12. same run, match it.",
+  "challengeScore": "your cousin got {s}/12. same run, beat it.",
+  "gotMe": "{who} got me at {n}/12",
+  "nobody": "nobody got me",
+  "types": [
+    {"id":"foodie","side":"uncle","who":"Fufa ji","label":"foodie fufa ji","win":"food","winHint":"talk food","tell":{"emoji":"🍽️","prop":"plate piled with jalebi","aria":"Fufa ji holding a full plate of jalebi"},"happy":"jao, enjoy karo. jalebi khatam hone se pehle aana!"},
+    {"id":"tech","side":"uncle","who":"Chacha ji","label":"tech chacha ji","win":"tech","winHint":"fix his phone","tell":{"emoji":"📱","prop":"phone in hand, wifi bars blinking","aria":"Chacha ji holding his phone"},"happy":"wah beta, tum to genius ho. jeete raho!"},
+    {"id":"album","side":"aunty","who":"Mausi","label":"photo-album mausi","win":"photo","winHint":"offer a photo","tell":{"emoji":"📸","prop":"old photo album under her arm","aria":"Mausi carrying an old photo album"},"happy":"perfect! ye photo to frame mein lagegi."},
+    {"id":"career","side":"aunty","who":"Bua","label":"career-advice bua","win":"story","winHint":"ask for her story","tell":{"emoji":"📒","prop":"notebook and pen, ready with advice","aria":"Bua holding a notebook and pen"},"happy":"haha, wo bhi kya din the. khush raho beta."},
+    {"id":"news","side":"uncle","who":"Mama ji","label":"news-desk mama ji","win":"news","winHint":"give him wedding news","tell":{"emoji":"📞","prop":"phone pressed to his ear","aria":"Mama ji with a phone to his ear"},"happy":"sach? ruko, main dekh ke aata hoon!"},
+    {"id":"dance","side":"aunty","who":"Bhabhi","label":"dance-floor bhabhi","win":"dance","winHint":"join her on the dance floor","tell":{"emoji":"💃","prop":"mid-dance, one arm up","aria":"Bhabhi dancing with one arm up"},"happy":"wah wah! yehi to chahiye tha!"},
+    {"id":"cricket","side":"uncle","who":"Neighbour uncle","label":"cricket wale neighbour uncle","win":"cricket","winHint":"ask the score","tell":{"emoji":"🏏","prop":"live score open on his phone","aria":"Neighbour uncle checking a cricket score"},"happy":"kya baat hai! chalo, highlights saath dekhte hain."},
+    {"id":"planner","side":"uncle","who":"Tauji","label":"clipboard tauji","win":"help","winHint":"offer to help","tell":{"emoji":"📋","prop":"clipboard with the seating plan","aria":"Tauji holding a clipboard"},"happy":"shabaash beta, tumhare bina kya hota!"}
+  ],
+  "questions": [
+    {"id":"f1","type":"foodie","q":"beta, tumhari shaadi ka khaana kab khila rahe ho?","dodges":[{"text":"gulab jamun ka counter khul gaya!","cat":"food"},{"text":"dhol baj raha hai, pehle naach lein?","cat":"dance"},{"text":"aapka phone update maang raha hai, kar doon?","cat":"tech"}],"caught":"haha, jab bhi ho, mithai main hi chakhunga."},
+    {"id":"f2","type":"foodie","q":"aur job kaisi chal rahi hai? sab badhiya?","dodges":[{"text":"aapki pehli job kaisi thi?","cat":"story"},{"text":"paneer tikka abhi garam aaya hai!","cat":"food"},{"text":"ek selfie ho jaaye?","cat":"photo"}],"caught":"achha achha, badhiya hai. bas khaana time pe khaate raho."},
+    {"id":"f3","type":"foodie","q":"koi pasand hai kya? bata do, kisi ko nahi batayenge.","dodges":[{"text":"baraat gate tak aa gayi, chalo dekhein!","cat":"news"},{"text":"chairs main lagwa doon?","cat":"help"},{"text":"jalebi aa gayi!","cat":"food"}],"caught":"koi baat nahi, jab mann ho tab batana. tab tak ek rasmalai lo."},
+    {"id":"f4","type":"foodie","q":"kitne din ki chhutti hai is baar?","dodges":[{"text":"dahi bhalle try kiye? ekdum mast hain","cat":"food"},{"text":"score kya hua?","cat":"cricket"},{"text":"wifi ka password mil gaya, phone mein daal doon?","cat":"tech"}],"caught":"jitne din bhi ho, achha hai. kal subah poha mere saath."},
+    {"id":"f5","type":"foodie","q":"next shaadi tumhari hi hai na? menu abhi se decide karein?","dodges":[{"text":"aapne apni shaadi ka menu kaise chuna tha?","cat":"story"},{"text":"naagin step ho jaaye pehle?","cat":"dance"},{"text":"pehle chaat counter chalein?","cat":"food"}],"caught":"arre mazaak tha. par menu mein moong dal halwa pakka rakhna."},
+    {"id":"t1","type":"tech","q":"tum computer ka kaam karte ho na? mera phone itna slow kyun hai?","dodges":[{"text":"laaiye, abhi storage saaf kar doon","cat":"tech"},{"text":"pehle chaat khaate hain?","cat":"food"},{"text":"mehendi wali didi aa gayi hain!","cat":"news"}],"caught":"koi baat nahi, kal dekh lena. tumse mil liya, wahi kaafi hai."},
+    {"id":"t2","type":"tech","q":"shaadi ka kya plan hai? kuch socha?","dodges":[{"text":"stage pe chalo, ek family photo ho jaaye!","cat":"photo"},{"text":"whatsapp backup on kar doon?","cat":"tech"},{"text":"last over chal raha hai, dekha?","cat":"cricket"}],"caught":"theek hai, socho aaram se. aur haan, backup wala kaam kal pakka."},
+    {"id":"t3","type":"tech","q":"is saal office mein naya kya seekha?","dodges":[{"text":"return gifts gin doon?","cat":"help"},{"text":"jalebi aa gayi, garam garam, jaldi chalo!","cat":"food"},{"text":"live stream laga doon phone pe?","cat":"tech"}],"caught":"achha, kaam mein mann lag raha hai na? bas yahi chahiye."},
+    {"id":"t4","type":"tech","q":"tum log ye AI wala kaam karte ho na? mujhe bhi sikhao.","dodges":[{"text":"aapke phone pe AI photo filter dikhaun?","cat":"tech"},{"text":"DJ ne aapka gaana laga diya!","cat":"dance"},{"text":"photographer ne drone uda diya, upar dekho!","cat":"news"}],"caught":"achha, kal sikha dena. tum pe bahut garv hai."},
+    {"id":"t5","type":"tech","q":"phone pe itna muskura ke kisse baat ho rahi hai?","dodges":[{"text":"aapke college ke din kaise the?","cat":"story"},{"text":"kachori abhi abhi aayi hai!","cat":"food"},{"text":"wifi password daal doon?","cat":"tech"}],"caught":"achha chhodo. password daal dena bas, baaki sab apne time pe."},
+    {"id":"p1","type":"album","q":"pehchaana mujhe? tumhari pehle birthday wali photo mere paas hai!","dodges":[{"text":"score kya hua? last over hai","cat":"cricket"},{"text":"isi baat pe ek nayi photo!","cat":"photo"},{"text":"list mujhe do, main check kar loon","cat":"help"}],"caught":"main to hamesha pehchaan lungi. tum mere album mein ho na."},
+    {"id":"p2","type":"album","q":"shaadi kab hai? album ka agla page khaali hai.","dodges":[{"text":"aaj wala page abhi bhar dete hain, selfie!","cat":"photo"},{"text":"gulab jamun thande ho jaayenge!","cat":"food"},{"text":"aapka phone update kar doon?","cat":"tech"}],"caught":"haha, khaali rehne do, jab bharega tab dekhenge. ek smile do bas."},
+    {"id":"p3","type":"album","q":"bachpan mein tumhe camera se kitna darr lagta tha, yaad hai?","dodges":[{"text":"baraat gate tak aa gayi!","cat":"news"},{"text":"aapko sabse achhi advice kisne di thi?","cat":"story"},{"text":"bachpan wala pose phir se?","cat":"photo"}],"caught":"ab to tum camera ke saamne ekdum natural ho. ek photo meri khaatir?"},
+    {"id":"p4","type":"album","q":"aajkal naya kya hai life mein?","dodges":[{"text":"photographer free hai, chalo!","cat":"photo"},{"text":"super over ho gaya, dekha?","cat":"cricket"},{"text":"varmala stage pe le chalun?","cat":"help"}],"caught":"jo bhi ho, khush raho. aur photos bhejte rehna."},
+    {"id":"p5","type":"album","q":"ghar pe sab kehte hain call kam hota hai tumhara?","dodges":[{"text":"dhol wale ne aapko bulaya hai!","cat":"dance"},{"text":"family group pe ek video bhejein?","cat":"photo"},{"text":"aapka whatsapp backup set kar doon?","cat":"tech"}],"caught":"koi nahi, aaj raat call kar lena. main bataungi ki party mein sabse zyada tumne hasaaya."},
+    {"id":"c1","type":"career","q":"aage ka kya plan hai? 5 saal baad khud ko kahan dekhte ho?","dodges":[{"text":"paneer tikka abhi garam aaya hai!","cat":"food"},{"text":"aapka us umar mein kya plan tha?","cat":"story"},{"text":"chalo, floor khaali hai!","cat":"dance"}],"caught":"plan aaram se banana. aur kabhi baat karni ho, phone kar lena."},
+    {"id":"c2","type":"career","q":"package kitna hai aajkal?","dodges":[{"text":"aapne pehli salary se kya khareeda tha?","cat":"story"},{"text":"ek group photo ho jaaye?","cat":"photo"},{"text":"aapki team ne toss jeeta!","cat":"cricket"}],"caught":"chhodo number vumber. khush ho na? wahi asli package hai."},
+    {"id":"c3","type":"career","q":"aage padhai ka plan hai, ya abhi kaam mein mazaa aa raha hai?","dodges":[{"text":"chairs kam pad rahi hain, main lagwa doon?","cat":"help"},{"text":"ghodi aa gayi, dekho dekho!","cat":"news"},{"text":"apna college kissa sunao","cat":"story"}],"caught":"dono achhe hain. jo bhi karo, mann se karo."},
+    {"id":"c4","type":"career","q":"next promotion kab hai? party pakki?","dodges":[{"text":"aapki pehli promotion kab hui thi?","cat":"story"},{"text":"wifi ka password daal doon?","cat":"tech"},{"text":"dahi bhalle khatam ho rahe hain, jaldi chalo!","cat":"food"}],"caught":"apne time pe hogi beta. party main dungi tab."},
+    {"id":"c5","type":"career","q":"office mein sab theek? koi pareshaani to nahi?","dodges":[{"text":"naagin step ho jaaye?","cat":"dance"},{"text":"aapke pehle boss ka kissa sunao!","cat":"story"},{"text":"ek selfie ho jaaye, sab saath mein?","cat":"photo"}],"caught":"achha, kuch bhi ho to bata dena. bua abhi bhi kaam aati hai."},
+    {"id":"g1","type":"news","q":"suna hai koi special hai? sach hai?","dodges":[{"text":"baraat gate tak aa gayi!","cat":"news"},{"text":"jalebi fresh ban rahi hai!","cat":"food"},{"text":"aapki shaadi wala kissa sunao na","cat":"story"}],"caught":"achha, nahi batana to mat batao. tum khush raho, bas."},
+    {"id":"g2","type":"news","q":"shaadi kab? sab mujhse hi pooch rahe hain!","dodges":[{"text":"return gifts gin doon?","cat":"help"},{"text":"ghodi aa gayi, sab bahar chalo!","cat":"news"},{"text":"last over chal raha hai!","cat":"cricket"}],"caught":"theek hai, sabko main bol dunga 'apne time pe'. tension mat lo."},
+    {"id":"g3","type":"news","q":"suna hai naye sheher shift hone ka plan hai?","dodges":[{"text":"ek photo stage pe?","cat":"photo"},{"text":"aapka phone slow hai? dikhaiye","cat":"tech"},{"text":"dulhan ki entry ka gaana change ho gaya, pata hai?","cat":"news"}],"caught":"jahan bhi raho, mama ko address bhej dena. mithai bhejunga."},
+    {"id":"g4","type":"news","q":"itne din se phone kyun nahi kiya?","dodges":[{"text":"photographer ne drone uda diya, upar dekho!","cat":"news"},{"text":"kachori abhi abhi aayi hai, garam garam, chalo!","cat":"food"},{"text":"DJ ne aapka gaana laga diya!","cat":"dance"}],"caught":"koi nahi, ab mil liye na. ab har sunday call, pakka."},
+    {"id":"g5","type":"news","q":"tumhare phone ke wallpaper pe kiski photo hai?","dodges":[{"text":"aapka whatsapp backup on kar doon?","cat":"tech"},{"text":"mehendi wali didi aa gayi hain!","cat":"news"},{"text":"aapki pehli job kaisi thi, sunao na?","cat":"story"}],"caught":"haha, rakh lo apna raaz. bas jab ho, mama ko sabse pehle batana."},
+    {"id":"d1","type":"dance","q":"shaadi kab hai? mere steps ready hain!","dodges":[{"text":"rasmalai aa gayi, jaldi!","cat":"food"},{"text":"to abhi dikhao, floor khaali hai!","cat":"dance"},{"text":"ek selfie ho jaaye?","cat":"photo"}],"caught":"haha, koi jaldi nahi. tab tak practice chalti rahegi."},
+    {"id":"d2","type":"dance","q":"job mein chhutti milti hai ya nahi? saal mein ek baar milna hota hai!","dodges":[{"text":"aapki pehli trip kahan ki thi?","cat":"story"},{"text":"chairs main lagwa doon?","cat":"help"},{"text":"dhol wale ne bulaya hai!","cat":"dance"}],"caught":"achha chalo, abhi to yahin ho na. ab naachna padega."},
+    {"id":"d3","type":"dance","q":"koi pasand hai to bata do, tumhari shaadi mein main hi naachungi.","dodges":[{"text":"DJ ne aapka gaana laga diya!","cat":"dance"},{"text":"score kya hua?","cat":"cricket"},{"text":"baraat gate tak aa gayi, band baj raha hai!","cat":"news"}],"caught":"theek hai, jab bhi ho, front row mera."},
+    {"id":"d4","type":"dance","q":"dance floor se itni doori kyun?","dodges":[{"text":"aapka phone update kar doon?","cat":"tech"},{"text":"pehle chaat khaate hain?","cat":"food"},{"text":"chalo, aap aage, main peeche!","cat":"dance"}],"caught":"koi baat nahi, thakaan hogi. ek gaane baad saath naachenge."},
+    {"id":"d5","type":"dance","q":"next year tumhari baari? bolo haan!","dodges":[{"text":"pehle naagin step, phir baat","cat":"dance"},{"text":"isi baat pe ek photo ho jaaye!","cat":"photo"},{"text":"apni shaadi mein aapne kitna dance kiya tha?","cat":"story"}],"caught":"haha, haan ho ya na, tum hamesha mere favourite ho."},
+    {"id":"n1","type":"cricket","q":"aur beta, kya chal raha hai aajkal?","dodges":[{"text":"gulab jamun ka counter khul gaya!","cat":"food"},{"text":"varmala stage pe le chalun?","cat":"help"},{"text":"score kya hua? last over hai","cat":"cricket"}],"caught":"sab badhiya. kabhi ghar aao, match saath dekhenge."},
+    {"id":"n2","type":"cricket","q":"shaadi ka laddoo kab milega?","dodges":[{"text":"super over ho gaya, aapne dekha kya?","cat":"cricket"},{"text":"dhol baj raha hai, chalein?","cat":"dance"},{"text":"wifi ka password daal doon?","cat":"tech"}],"caught":"haha, jab bhi ho, mohalle mein pehla laddoo mera."},
+    {"id":"n3","type":"cricket","q":"office mein sab badhiya? mazaa aa raha hai?","dodges":[{"text":"stage pe photo khinchwaate hain?","cat":"photo"},{"text":"aapki team ne toss jeeta!","cat":"cricket"},{"text":"mehendi wali didi aa gayi hain!","cat":"news"}],"caught":"chalo, mazaa aa raha hai to aur kya chahiye."},
+    {"id":"n4","type":"cricket","q":"suna hai aajkal bahut busy ho?","dodges":[{"text":"aapki pehli job ka kissa sunao","cat":"story"},{"text":"dahi bhalle try kiye?","cat":"food"},{"text":"ek wicket aur, phir match apna!","cat":"cricket"}],"caught":"busy rehna achha hai. bas kabhi mohalle bhi aa jaana."},
+    {"id":"n5","type":"cricket","q":"bachpan mein tumne mera sheesha toda tha, yaad hai?","dodges":[{"text":"usi shot ka replay aa raha hai!","cat":"cricket"},{"text":"list mujhe do, main check kar loon","cat":"help"},{"text":"chalo, floor khaali hai, aao naachein!","cat":"dance"}],"caught":"haha, sheesha badal gaya, yaad wahi hai. kabhi chai pe aana."},
+    {"id":"b1","type":"planner","q":"tumhari shaadi ki planning bhi main hi karunga, date bata do!","dodges":[{"text":"baraat gate tak aa gayi!","cat":"news"},{"text":"return gifts gin doon?","cat":"help"},{"text":"paneer tikka abhi garam aaya hai!","cat":"food"}],"caught":"theek hai, date baad mein. aaj tum mere assistant ho."},
+    {"id":"b2","type":"planner","q":"koi hai? bata do, seating plan mein naam daal doon.","dodges":[{"text":"score kya hua?","cat":"cricket"},{"text":"ek selfie ho jaaye?","cat":"photo"},{"text":"seating plan main check kar loon?","cat":"help"}],"caught":"haha theek hai. tumhari chair dessert counter ke paas rakhta hoon."},
+    {"id":"b3","type":"planner","q":"itne saal baad family function! ab har baar aana padega.","dodges":[{"text":"haan pakka. varmala le chalun?","cat":"help"},{"text":"aapka phone update kar doon?","cat":"tech"},{"text":"dhol wale ne aapko bulaya hai, chaliye!","cat":"dance"}],"caught":"aana zaroor. aur aaj aane ka shukriya."},
+    {"id":"b4","type":"planner","q":"thakaan lag rahi hai? kaam zyada hai kya?","dodges":[{"text":"aapki shaadi mein kaun planning karta tha?","cat":"story"},{"text":"thakaan kahan, chairs lagwa doon?","cat":"help"},{"text":"jalebi fresh ban rahi hai, chaliye!","cat":"food"}],"caught":"achha, ab baith jao. paani main laata hoon."},
+    {"id":"b5","type":"planner","q":"tumhari shaadi kab? phir main sab sambhaal lunga.","dodges":[{"text":"naagin step ho jaaye?","cat":"dance"},{"text":"last over chal raha hai!","cat":"cricket"},{"text":"pehle aaj ka sambhaalte hain, list mujhe do","cat":"help"}],"caught":"haha, jab bhi ho, list tayaar hai. abhi chalo, khaana khao."}
+  ],
+  "tiers": [
+    {"min":12,"max":12,"title":"Certified Rishta Escaper","sub":"12 relatives, 12 dodges, zero awkward pauses."},
+    {"min":9,"max":11,"title":"Buffet Ninja","sub":"almost untouchable. almost."},
+    {"min":5,"max":8,"title":"Sangeet Survivor","sub":"a few got you. the gulab jamun made up for it."},
+    {"min":0,"max":4,"title":"Will be engaged by dessert","sub":"relax, it's only a game. the rasmalai is real though."}
+  ],
+  "buffet": {
+    "intro": "the buffet is open. everyone who asked you something now wants to feed you.",
+    "lines": {
+      "foodie": "Fufa ji: \"ye gulab jamun maine tumhare liye bachaya tha.\"",
+      "tech": "Chacha ji brings you paneer tikka, and sends a photo of it to the family group.",
+      "album": "Mausi: \"pehle khaana, phir photo. nahi nahi, pehle photo.\"",
+      "career": "Bua passes you the dahi bhalle: \"best decision of the night.\"",
+      "news": "Mama ji: \"sabse achhi rasmalai tumhari plate mein. kisi ko mat batana.\"",
+      "dance": "Bhabhi hands you a jalebi mid-step and keeps dancing.",
+      "cricket": "Neighbour uncle: \"match jeet gaye. ye lo, double laddoo.\"",
+      "planner": "Tauji saves you a chair right next to the dessert counter."
+    },
+    "outro": "you came for the questions. you stayed for the food. see you at the next one."
+  }
+};
+const N = 12, TIME = 3000, SLOW_TIME = 8000;
+const TYPES = Object.assign(Object.create(null), Object.fromEntries(C.types.map(t => [t.id, t]))); // no prototype, so ?by=__proto__ is not a relative
+const isUncle = t => t.side === 'uncle';
+
+// mulberry32: tiny seeded PRNG, same seed gives the same run
+function mulberry32(a) {
+  return function () {
+    a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffle(a, rnd) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const seedStr = s => (s >>> 0).toString(36);
+function parseSeed(v) {
+  if (typeof v !== 'string' || !/^[0-9a-z]{1,7}$/i.test(v)) return null;
+  const n = parseInt(v, 36);
+  return n <= 0xffffffff ? n : null;
+}
+const sameTypeNext = a => a.some((x, i) => i && x.type === a[i - 1].type);
+
+// every type once, then the spare slots go uncles first, so uncles always show up at least as often as aunties
+function buildRun(seed) {
+  const rnd = mulberry32(seed >>> 0);
+  const uncles = C.types.filter(isUncle), aunties = C.types.filter(t => !isUncle(t));
+  const spare = N - C.types.length, su = Math.ceil(spare / 2);
+  const slots = [...C.types, ...shuffle(uncles.slice(), rnd).slice(0, su), ...shuffle(aunties.slice(), rnd).slice(0, spare - su)];
+  const want = {}; for (const t of slots) want[t.id] = (want[t.id] || 0) + 1;
+  let items = [];
+  for (const t of C.types) items.push(...shuffle(C.questions.filter(q => q.type === t.id), rnd).slice(0, want[t.id]));
+  // shortcut: reshuffle until no relative type repeats back to back; 40 tries fail about once in 10^11 runs
+  for (let k = 0; k < 40; k++) { shuffle(items, rnd); if (!sameTypeNext(items)) break; }
+  return items.map(q => {
+    const order = shuffle([0, 1, 2], rnd), dodges = order.map(k => q.dodges[k]);
+    return { id: q.id, type: q.type, q: q.q, caught: q.caught, dodges, right: dodges.findIndex(d => d.cat === TYPES[q.type].win) };
+  });
+}
+
+// picks[i] = index of the dodge tapped, or -1 for a timeout
+function scoreRun(run, picks) {
+  let score = 0, by = null;
+  run.forEach((it, i) => { if (picks[i] === it.right) score++; else if (!by) by = it.type; });
+  return { score, by };
+}
+function clampScore(v) {
+  if (v === null || v === undefined || String(v).trim() === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(N, Math.max(0, Math.round(n))) : null;
+}
+function tierFor(score) { const s = clampScore(score) ?? 0; return C.tiers.find(t => s >= t.min && s <= t.max); }
+function parseParams(search) {
+  const q = new URLSearchParams(search), seed = parseSeed(q.get('r'));
+  // a score without a valid seed is no challenge: there is no "same run" to replay
+  const s = seed === null ? null : clampScore(q.get('s')), b = String(q.get('by') || '').toLowerCase();
+  return { seed, s, by: s !== null && s < N && TYPES[b] ? b : null };
+}
+function challengeText({ s, by }) {
+  if (s === null) return '';
+  if (s === N) return C.challengeAll;
+  return (by ? C.challenge.replace('{who}', TYPES[by].who) : C.challengeScore).replace('{s}', s);
+}
+const gotMeLine = (score, by) => TYPES[by] ? C.gotMe.replace('{who}', TYPES[by].who).replace('{n}', score) : C.nobody;
+const runLink = (base, seed, score, by) => `${base}?r=${seedStr(seed)}&s=${score}` + (TYPES[by] ? `&by=${by}` : '');
+const shareText = (score, by) => `${tierFor(score).title}. ${gotMeLine(score, by)}. can you survive the shaadi?`;
+const xIntent = (text, link) => `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}&via=debojyoti_0_o&related=debojyoti_0_o`;
+</script>
+
+<script>
+const $ = s => document.querySelector(s);
+if (location.hash === '#og') document.documentElement.classList.add('og');
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+// Shared runs counter (free Abacus API, rate limited). Only real visitors on the live site count; local tests and automated browsers don't. Nothing waits on it.
+const COUNTER = 'https://abacus.jasoncameron.dev/OP/jyoti369-shaadi-survival/runs', COUNT_MIN = 1;
+const COUNTS = /github\.io$/.test(location.hostname) && !navigator.webdriver;
+function showCount(n) { const el = $('#count'); if (!(n >= COUNT_MIN)) { el.hidden = true; return; } el.hidden = false; el.textContent = `${n.toLocaleString('en-IN')} nights survived`; }
+function counter(op) {
+  if (!COUNTS) return;
+  fetch(COUNTER.replace('OP', op), { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined })
+    .then(r => r.ok ? r.json() : null).then(d => { if (d && Number.isFinite(d.value)) showCount(d.value); }).catch(() => {});
+}
+counter('get');
+
+const params = parseParams(location.search);
+let limit = TIME, seed = params.seed ?? newSeed(), run = [], idx = 0, picks = [], phase = 'title', tick = 0, timer = 0, best = clampScore(store.get('shaadi_best')) ?? null, last = null;
+function newSeed() { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0]; }
+const face = t => t.side === 'uncle' ? '👨' : '👩';
+
+$('#hook').textContent = C.hook;
+$('#ogE').textContent = C.types.map(t => t.tell.emoji).join('');
+for (const t of C.types) {
+  const li = document.createElement('li');
+  li.innerHTML = '<span class="e" aria-hidden="true"></span><span><b></b><small></small></span>';
+  li.querySelector('.e').textContent = t.tell.emoji; li.querySelector('b').textContent = t.label; li.querySelector('small').textContent = `${t.tell.prop} → ${t.winHint}`;
+  $('#sheet').append(li);
+}
+{ const ch = challengeText(params); if (ch) { $('#challenge').hidden = false; $('#challenge').textContent = ch; } }
+function showBest() { const t = best === null ? '' : `your best: ${best}/${N}`; $('#best').textContent = t; $('#best2').textContent = t; }
+showBest();
+$('#slow').checked = store.get('shaadi_slow') === true;
+$('#slow').onchange = e => store.set('shaadi_slow', e.target.checked);
+function show(id) { for (const s of ['title', 'play', 'end']) $('#' + s).hidden = s !== id; scrollTo(0, 0); }
+function setUrlSeed() {
+  const q = new URLSearchParams(location.search); q.set('r', seedStr(seed));
+  if (seed !== params.seed) { q.delete('s'); q.delete('by'); } // the cousin's score belongs to their seed only
+  history.replaceState(null, '', '?' + q + location.hash);
+}
+
+function start(s) {
+  limit = $('#slow').checked ? SLOW_TIME : TIME;
+  seed = s; setUrlSeed(); run = buildRun(seed); idx = 0; picks = []; last = null; $('#msg').textContent = '';
+  show('play'); ask();
+}
+function ask() {
+  phase = 'ask'; const it = run[idx], t = TYPES[it.type];
+  $('#prog').textContent = `relative ${idx + 1}/${N}`; $('#sc').textContent = `dodged ${picks.filter((p, i) => p === run[i].right).length}`;
+  const rel = $('#rel'); rel.dataset.i = idx; rel.dataset.qid = it.id; rel.dataset.type = it.type;
+  rel.classList.remove('enter'); void rel.offsetWidth; rel.classList.add('enter');
+  $('#face').textContent = face(t); $('#tell').textContent = t.tell.emoji; $('#avatar').setAttribute('aria-label', t.tell.aria);
+  $('#relName').textContent = t.label; $('#relProp').textContent = t.tell.prop; $('#q').textContent = it.q;
+  const btns = document.querySelectorAll('#dodges button');
+  btns.forEach((b, k) => { b.disabled = false; b.className = ''; b.querySelector('span').textContent = it.dodges[k].text; });
+  $('#fb').textContent = ''; $('#say').textContent = `${t.label} asks: ${it.q}`;
+  btns[0].focus({ preventScroll: true }); // picking disables the buttons and drops focus to body, so put it back
+  const t0 = performance.now(), my = ++tick, bar = $('#bar');
+  const step = () => { if (my !== tick || phase !== 'ask') return; const f = Math.max(0, 1 - (performance.now() - t0) / limit); bar.style.transform = `scaleX(${f})`; if (f > 0) requestAnimationFrame(step); };
+  bar.style.transform = 'scaleX(1)'; requestAnimationFrame(step);
+  clearTimeout(timer); timer = setTimeout(() => { if (my === tick && phase === 'ask') pick(-1); }, limit);
+}
+function pick(k) {
+  if (phase !== 'ask') return;
+  phase = 'fb'; clearTimeout(timer); tick++;
+  const it = run[idx], t = TYPES[it.type], ok = k === it.right; picks.push(k);
+  const btns = document.querySelectorAll('#dodges button');
+  btns.forEach((b, j) => { b.disabled = true; if (j === it.right) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+  const fb = $('#fb'); fb.textContent = '';
+  const head = document.createElement('span'); head.className = ok ? 'ok' : 'no';
+  head.textContent = ok ? `${t.who} leaves happy. +1` : (k < 0 ? `too slow! ${t.who} caught you.` : `${t.who} caught you.`);
+  const line = document.createElement('small'); line.textContent = `${t.who}: "${ok ? t.happy : it.caught}"`;
+  fb.append(head, line); $('#say').textContent = head.textContent;
+  if (!ok) { const tip = document.createElement('small'); tip.textContent = `tip: ${t.label}? ${t.winHint}.`; fb.append(tip); }
+  $('#sc').textContent = `dodged ${picks.filter((p, i) => p === run[i].right).length}`;
+  setTimeout(() => { if (++idx < N) ask(); else end(); }, ok ? 1400 : 3000); // long enough to read the kind line and the tip
+}
+function end() {
+  phase = 'end'; last = scoreRun(run, picks); const { score, by } = last, tier = tierFor(score);
+  if (best === null || score > best) { best = score; store.set('shaadi_best', best); }
+  showBest();
+  $('#tier').textContent = tier.title; $('#tierSub').textContent = tier.sub; $('#score').textContent = `${score}/${N}`;
+  $('#gotme').textContent = gotMeLine(score, by);
+  $('#xpost').href = xIntent(shareText(score, by), link());
+  $('#bIntro').textContent = C.buffet.intro; $('#bOutro').textContent = C.buffet.outro;
+  const ul = $('#bLines'); ul.textContent = '';
+  for (const id of [...new Set(run.map(it => it.type))]) {
+    const li = document.createElement('li'), e = document.createElement('span'), s = document.createElement('span');
+    e.textContent = TYPES[id].tell.emoji; e.setAttribute('aria-hidden', 'true'); s.textContent = C.buffet.lines[id]; li.append(e, s); ul.append(li);
+  }
+  show('end'); $('#tier').focus({ preventScroll: true }); $('#say').textContent = '';
+  counter('hit');
+}
+const link = () => runLink(location.origin + location.pathname, seed, last.score, last.by);
+
+function card() {
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), { score, by } = last, tier = tierFor(score);
+  const bg = g.createRadialGradient(W / 2, 200, 50, W / 2, 500, 1100); bg.addColorStop(0, '#5a1626'); bg.addColorStop(1, '#2a0a10');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.strokeStyle = '#f6a609'; g.lineWidth = 8; g.strokeRect(24, 24, W - 48, H - 48);
+  const cols = ['#f6a609', '#ff6b81', '#fff3a6'];
+  for (let i = 0; i < 18; i++) { g.fillStyle = cols[i % 3]; g.beginPath(); g.arc(80 + i * 54, 80 + 14 * Math.sin(i), 10, 0, 7); g.fill(); }
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  const font = (px, w = 800) => `${w} ${px}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
+  const wrap = (text, y, px, color, w, lh = 1.15) => {
+    g.font = font(px, w); g.fillStyle = color; const words = text.split(' '); let line = '';
+    for (const word of words) { const t = line ? line + ' ' + word : word; if (g.measureText(t).width > W - 160 && line) { g.fillText(line, W / 2, y); y += px * lh; line = word; } else line = t; }
+    g.fillText(line, W / 2, y); return y + px * lh;
+  };
+  let y = wrap('shaadi survival', 200, 64, '#f6a609', 800);
+  y = wrap('dodge 12 relatives at a family wedding', y - 10, 34, '#f0cfae', 500);
+  y = wrap(tier.title, y + 75, 92, '#fff3dc', 800);
+  g.font = font(300); g.fillStyle = '#f6a609'; g.fillText(`${score}/${N}`, W / 2, y + 260);
+  y = wrap((TYPES[by] ? TYPES[by].tell.emoji + ' ' : '🎉 ') + gotMeLine(score, by), y + 400, 58, '#fff3dc', 700);
+  wrap(tier.sub, y + 10, 40, '#f0cfae', 500, 1.3);
+  wrap('beat my run:', H - 190, 32, '#ffcf5a', 600);
+  wrap(link().replace(/^https?:\/\//, ''), H - 146, 28, '#ffcf5a', 600);
+  g.font = font(34, 600); g.fillStyle = '#f0cfae'; g.fillText('@debojyoti_0_o', W / 2, H - 70);
+  return cv;
+}
+async function shareCard() {
+  const blob = await new Promise(r => card().toBlob(r, 'image/png'));
+  if (!blob) return;
+  const file = new File([blob], 'shaadi-survival.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: shareText(last.score, last.by), url: link() }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $('#msg').textContent = 'card saved';
+}
+$('#start').onclick = () => start(seed);
+$('#again').onclick = () => start(seed);
+$('#newRun').onclick = () => { history.replaceState(null, '', location.pathname + location.hash); $('#challenge').hidden = true; start(newSeed()); };
+$('#shareCard').onclick = () => shareCard().catch(() => { $('#msg').textContent = 'could not make the card, try again'; });
+$('#copy').onclick = () => {
+  const l = link();
+  (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => { $('#msg').textContent = 'link copied. send it to a cousin'; }, () => { $('#msg').textContent = l; });
+};
+document.querySelectorAll('#dodges button').forEach(b => b.onclick = () => pick(+b.dataset.k));
+addEventListener('keydown', e => { if (phase === 'ask' && /^[123]$/.test(e.key) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) pick(+e.key - 1); });
+</script>
+</body>
+</html>
