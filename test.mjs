@@ -14,7 +14,7 @@ const SEEDS = Array.from({ length: 3000 }, (_, i) => (Math.imul(i + 1, 265443576
 const ids = run => run.map(x => x.id).join(',');
 const WINS = new Set(C.types.map(x => x.win));
 
-t('game constants: 12 relatives, 3 seconds, more-time mode', () => { assert.equal(N, 12); assert.equal(TIME, 3000); assert.ok(SLOW_TIME >= 2 * TIME); });
+t('game constants: 12 relatives, 4 seconds, more-time mode', () => { assert.equal(N, 12); assert.equal(TIME, 4000); assert.ok(SLOW_TIME >= 2 * TIME); });
 
 t('pool: >= 36 questions, every type has questions, ids unique', () => {
   assert.ok(C.questions.length >= 36, 'pool size ' + C.questions.length);

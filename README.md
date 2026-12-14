@@ -1,7 +1,7 @@
 # shaadi survival
 
 you're at a family wedding. relatives come at you with the usual questions. read who's asking,
-pick the right dodge in 3 seconds, survive the night.
+pick the right dodge in 4 seconds, survive the night.
 
 live: https://jyoti369.github.io/shaadi-survival/
 
@@ -15,7 +15,7 @@ live: https://jyoti369.github.io/shaadi-survival/
   opens and everyone feeds you anyway.
 - every run has a seed. "send this run to a cousin" makes a link like `?r=1x2y3z&s=9&by=foodie`,
   so they get the exact same 12 relatives and see the score to beat.
-- keyboard: 1, 2, 3. "more time" on the start screen gives 8 seconds per relative instead of 3.
+- keyboard: 1, 2, 3. "more time" on the start screen gives 8 seconds per relative instead of 4.
 - best score stays in your browser (localStorage). no signup, no cookies. the live site keeps one
   anonymous run counter (abacus), nothing else.
 

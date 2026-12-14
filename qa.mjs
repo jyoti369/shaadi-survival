@@ -169,11 +169,11 @@ for (const [opts, tag] of DEVICES) {
   await p.click('#start'); await waitAsk(p, 0);
   const sx = () => p.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('#bar')).transform).a);
   await p.waitForTimeout(300); const s1 = await sx(); await p.waitForTimeout(1200); const s2 = await sx();
-  ok(s1 > 0.75 && s1 < 1 && s2 < s1 - 0.25 && s2 > 0.2, `desktop: timer bar shrinks over 3s (${s1.toFixed(2)} -> ${s2.toFixed(2)})`);
-  await p.waitForFunction(() => document.querySelector('#fb').textContent.startsWith('too slow'), null, { timeout: 3000 });
+  ok(s1 > 0.75 && s1 < 1 && s2 < s1 - 0.25 && s2 > 0.2, `desktop: timer bar shrinks over 4s (${s1.toFixed(2)} -> ${s2.toFixed(2)})`);
+  await p.waitForFunction(() => document.querySelector('#fb').textContent.startsWith('too slow'), null, { timeout: 4000 });
   ok((await p.textContent('#fb')).includes('tip:'), `desktop: timeout shows a kind line and a tip (${await p.textContent('#fb')})`);
   const t0 = Date.now(); const { pl } = await play(p, () => null, { from: 1 });
-  ok(await p.textContent('#score') === '0/12' && await p.textContent('#gotme') === `${pl[0].who} got me at 0/12` && await p.textContent('#tier') === 'Will be engaged by dessert', `desktop: timeout bot ends at 0/12, caught by ${pl[0].who} (${Math.round((Date.now() - t0) / 1000) + 3}s run)`);
+  ok(await p.textContent('#score') === '0/12' && await p.textContent('#gotme') === `${pl[0].who} got me at 0/12` && await p.textContent('#tier') === 'Will be engaged by dessert', `desktop: timeout bot ends at 0/12, caught by ${pl[0].who} (${Math.round((Date.now() - t0) / 1000) + 4}s run)`);
   await p.screenshot({ path: 'qa-shots/desktop-5-timeout-end.png', fullPage: true });
   await ctx.close();
 }
@@ -181,9 +181,9 @@ for (const [opts, tag] of DEVICES) {
   // more time: 8 s per relative, remembered across reloads
   const { ctx, p } = await open({ viewport: { width: 1280, height: 800 } }, 'desktop-slow', '?r=t1');
   await p.check('#slow'); await p.click('#start'); await waitAsk(p, 0);
-  await p.waitForTimeout(4000);
+  await p.waitForTimeout(5000);
   const still = await p.evaluate(() => [document.querySelector('#fb').textContent, new DOMMatrix(getComputedStyle(document.querySelector('#bar')).transform).a]);
-  ok(still[0] === '' && still[1] > 0.3 && still[1] < 0.6, `desktop: more time keeps the relative waiting past 4 s (bar ${still[1].toFixed(2)})`);
+  ok(still[0] === '' && still[1] > 0.2 && still[1] < 0.5, `desktop: more time keeps the relative waiting past 5 s (bar ${still[1].toFixed(2)})`);
   await p.reload(); await p.waitForTimeout(150);
   ok(await p.isChecked('#slow'), 'desktop: more time setting survives a reload');
   await ctx.close();

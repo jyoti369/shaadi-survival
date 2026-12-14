@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>shaadi survival: dodge the relatives, survive the night</title>
-<meta name="description" content="you're at a family wedding. relatives come at you with the usual questions. read who's asking, pick the right dodge in 3 seconds, survive the night.">
+<meta name="description" content="you're at a family wedding. relatives come at you with the usual questions. read who's asking, pick the right dodge in 4 seconds, survive the night.">
 <meta property="og:title" content="shaadi survival: can you dodge 12 relatives?">
-<meta property="og:description" content="read who's asking, pick the right dodge in 3 seconds, survive the night. free, no signup, 60 seconds.">
+<meta property="og:description" content="read who's asking, pick the right dodge in 4 seconds, survive the night. free, no signup, 60 seconds.">
 <meta property="og:image" content="https://jyoti369.github.io/shaadi-survival/og.png">
 <meta property="og:url" content="https://jyoti369.github.io/shaadi-survival/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="shaadi survival: can you dodge 12 relatives?">
-<meta name="twitter:description" content="read who's asking, pick the right dodge in 3 seconds, survive the night. free, no signup, 60 seconds.">
+<meta name="twitter:description" content="read who's asking, pick the right dodge in 4 seconds, survive the night. free, no signup, 60 seconds.">
 <meta name="twitter:image" content="https://jyoti369.github.io/shaadi-survival/og.png">
 <meta name="theme-color" content="#2a0a10">
 <link rel="icon" href="data:,">
@@ -129,7 +129,7 @@ html.og #og { display: flex; flex-direction: column; justify-content: center; wi
     <summary>who wants what (cheat sheet)</summary>
     <ul class="sheet" id="sheet"></ul>
   </details>
-  <p class="hook" style="margin-top:.8rem;font-size:.9rem">tap a dodge or press 1, 2, 3. 12 relatives, 3 seconds each.</p>
+  <p class="hook" style="margin-top:.8rem;font-size:.9rem">tap a dodge or press 1, 2, 3. 12 relatives, 4 seconds each.</p>
 </section>
 
 <section id="play" hidden>
@@ -182,14 +182,14 @@ html.og #og { display: flex; flex-direction: column; justify-content: center; wi
 <div id="og" aria-hidden="true">
   <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="h">shaadi survival</div>
-  <div class="s">relatives come at you with the usual questions. read who's asking, pick the right dodge in 3 seconds.</div>
+  <div class="s">relatives come at you with the usual questions. read who's asking, pick the right dodge in 4 seconds.</div>
   <div class="e" id="ogE"></div>
 </div>
 
 <script id="logic">
 // pure logic, no DOM: test.mjs loads this with node:vm
 const C = {
-  "hook": "you're at a family wedding. relatives come at you with the usual questions. read who's asking, pick the right dodge in 3 seconds, survive the night.",
+  "hook": "you're at a family wedding. relatives come at you with the usual questions. read who's asking, pick the right dodge in 4 seconds, survive the night.",
   "challenge": "your cousin got caught by {who} at {s}/12. same run, beat it.",
   "challengeAll": "your cousin dodged all 12. same run, match it.",
   "challengeScore": "your cousin got {s}/12. same run, beat it.",
@@ -268,7 +268,7 @@ const C = {
     "outro": "you came for the questions. you stayed for the food. see you at the next one."
   }
 };
-const N = 12, TIME = 3000, SLOW_TIME = 8000;
+const N = 12, TIME = 4000, SLOW_TIME = 8000;
 const TYPES = Object.assign(Object.create(null), Object.fromEntries(C.types.map(t => [t.id, t]))); // no prototype, so ?by=__proto__ is not a relative
 const isUncle = t => t.side === 'uncle';
 
